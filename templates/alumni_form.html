@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ 'Edit alumni' if a else 'Add alumni' }}</h1>
+<div class="card"><form method="post" class="form">
+<div><label>Name</label><input name="name" required value="{{ a.name if a }}"></div>
+<div><label>Email</label><input name="email" type="email" required value="{{ a.email if a }}"></div>
+<div><label>Phone</label><input name="phone" value="{{ a.phone if a and a.phone }}"></div>
+<div><label>Graduation year</label><input name="graduation_year" type="number" min="1950" max="2100" required value="{{ a.graduation_year if a }}"></div>
+<div><label>Department</label><select name="department_id">
+{% for d in depts %}<option value="{{ d.department_id }}" {{ 'selected' if a and a.department_id==d.department_id }}>{{ d.name }}</option>{% endfor %}</select></div>
+<div><button class="btn">Save</button> <a class="btn gray" href="{{ url_for('alumni_list') }}">Cancel</a></div>
+</form></div>{% endblock %}

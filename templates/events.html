@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h1>Events</h1>
+<div class="card"><h2>Create event</h2><form method="post" class="form">
+<div><label>Title</label><input name="title" required></div><div><label>Date</label><input name="date" type="date" required></div>
+<div><label>Venue</label><input name="venue"></div><div><button class="btn">Create</button></div></form></div>
+<div class="card"><table><tr><th>Title</th><th>Date</th><th>Venue</th><th>Attendees</th><th></th></tr>
+{% for e in rows %}<tr><td><a href="{{ url_for('event_detail', event_id=e.event_id) }}">{{ e.title }}</a></td><td>{{ e.date }}</td><td>{{ e.venue or '-' }}</td><td>{{ e.attendees }}</td>
+<td><form class="inline" method="post" action="{{ url_for('event_delete', event_id=e.event_id) }}" onsubmit="return confirm('Delete this event?')"><button class="btn sm red">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="5" class="muted">No events.</td></tr>{% endfor %}</table></div>{% endblock %}

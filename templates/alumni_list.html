@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<div class="row"><h1>Alumni</h1><a class="btn" href="{{ url_for('alumni_add') }}">+ Add alumni</a></div>
+<div class="card">
+<form method="get" class="row"><input name="q" value="{{ term }}" placeholder="Search by name, email, department, batch or company" style="flex:1">
+<button class="btn">Search</button>{% if term %}<a class="btn gray" href="{{ url_for('alumni_list') }}">Clear</a>{% endif %}</form>
+<table><tr><th>ID</th><th>Name</th><th>Email</th><th>Department</th><th>Batch</th><th>Company</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.alumni_id }}</td>
+<td><a href="{{ url_for('alumni_detail', alumni_id=r.alumni_id) }}">{{ r.name }}</a></td>
+<td>{{ r.email }}</td><td>{{ r.department }}</td><td>{{ r.graduation_year }}</td><td>{{ r.company or '-' }}</td>
+<td><a class="btn sm gray" href="{{ url_for('alumni_edit', alumni_id=r.alumni_id) }}">Edit</a></td></tr>
+{% else %}<tr><td colspan="7" class="muted">No alumni found.</td></tr>{% endfor %}</table></div>{% endblock %}

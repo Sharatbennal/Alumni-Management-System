@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h1>Donations</h1>
+<div class="card"><h2>Record donation</h2><form method="post" class="form">
+<div><label>Alumni</label><select name="alumni_id" required>{% for p in people %}<option value="{{ p.alumni_id }}">{{ p.name }}</option>{% endfor %}</select></div>
+<div><label>Amount (&#8377;)</label><input name="amount" type="number" step="0.01" min="1" required></div>
+<div><label>Date</label><input name="date" type="date" required></div><div><button class="btn">Save</button></div></form></div>
+<div class="card"><h2>All donations &mdash; total &#8377;{{ '{:,.0f}'.format(total) }}</h2>
+<table><tr><th>ID</th><th>Alumni</th><th>Amount</th><th>Date</th></tr>
+{% for r in rows %}<tr><td>{{ r.donation_id }}</td><td><a href="{{ url_for('alumni_detail', alumni_id=r.alumni_id) }}">{{ r.name }}</a></td><td>&#8377;{{ '{:,.0f}'.format(r.amount) }}</td><td>{{ r.date }}</td></tr>
+{% else %}<tr><td colspan="4" class="muted">No donations.</td></tr>{% endfor %}</table></div>{% endblock %}

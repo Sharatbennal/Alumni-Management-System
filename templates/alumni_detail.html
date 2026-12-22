@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block content %}
+<div class="row"><h1>{{ a.name }}</h1><div>
+<a class="btn gray" href="{{ url_for('alumni_edit', alumni_id=a.alumni_id) }}">Edit</a>
+<form class="inline" method="post" action="{{ url_for('alumni_delete', alumni_id=a.alumni_id) }}" onsubmit="return confirm('Delete this alumni and all related records?')"><button class="btn red">Delete</button></form></div></div>
+<div class="card"><table>
+<tr><th>Email</th><td>{{ a.email }}</td><th>Phone</th><td>{{ a.phone or '-' }}</td></tr>
+<tr><th>Department</th><td>{{ a.department }}</td><th>Batch</th><td>{{ a.graduation_year }}</td></tr></table></div>
+<div class="two">
+<div class="card"><h2>Employment</h2>
+<table><tr><th>Company</th><th>Role</th><th>Since</th><th></th></tr>
+{% for j in jobs %}<tr><td>{{ j.company }}</td><td>{{ j.designation }}</td><td>{{ j.start_date or '-' }}</td>
+<td><form class="inline" method="post" action="{{ url_for('employment_delete', emp_id=j.emp_id) }}"><button class="btn sm red">x</button></form></td></tr>
+{% else %}<tr><td colspan="4" class="muted">No employment records.</td></tr>{% endfor %}</table>
+<form method="post" action="{{ url_for('employment_add', alumni_id=a.alumni_id) }}" class="form" style="margin-top:14px">
+<div><label>Company</label><input name="company" required></div><div><label>Designation</label><input name="designation" required></div>
+<div><label>Start date</label><input name="start_date" type="date"></div><div><button class="btn sm">Add</button></div></form></div>
+<div class="card"><h2>Events attended</h2>
+<table>{% for e in evs %}<tr><td><a href="{{ url_for('event_detail', event_id=e.event_id) }}">{{ e.title }}</a></td><td>{{ e.date }}</td></tr>
+{% else %}<tr><td class="muted">None yet.</td></tr>{% endfor %}</table>
+<h2 style="margin-top:18px">Donations</h2>
+<table>{% for g in gifts %}<tr><td>&#8377;{{ '{:,.0f}'.format(g.amount) }}</td><td>{{ g.date }}</td></tr>
+{% else %}<tr><td class="muted">None yet.</td></tr>{% endfor %}</table></div>
+</div>{% endblock %}

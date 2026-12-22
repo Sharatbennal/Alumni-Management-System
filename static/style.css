@@ -1,0 +1,27 @@
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1f2937;--muted:#6b7280;--brand:#2b4c9b;--line:#e5e7eb;--ok:#e6f6ec;--err:#fdecec}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+nav{background:var(--brand);padding:0 24px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+nav .logo{color:#fff;font-weight:700;margin-right:18px;padding:14px 0}
+nav a{color:#dbe4ff;text-decoration:none;padding:14px 12px}
+nav a:hover,nav a.on{color:#fff;background:rgba(255,255,255,.14)}
+main{max-width:1050px;margin:24px auto;padding:0 16px}
+h1{margin:0 0 16px;font-size:24px} h2{font-size:17px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:18px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.stat b{display:block;font-size:28px;color:var(--brand)} .stat span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase}
+a{color:var(--brand)}
+input,select{padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;width:100%}
+label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
+.form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));align-items:end}
+.btn{background:var(--brand);color:#fff;border:0;padding:9px 16px;border-radius:6px;cursor:pointer;font-size:14px;text-decoration:none;display:inline-block}
+.btn.red{background:#c0392b}.btn.gray{background:#6b7280}.btn.sm{padding:5px 10px;font-size:12px}
+.flash{padding:10px 14px;border-radius:8px;margin-bottom:14px}.flash.ok{background:var(--ok)}.flash.err{background:var(--err)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.bar{background:#dbe4ff;border-radius:4px;height:14px}.bar i{display:block;background:var(--brand);height:100%;border-radius:4px}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.muted{color:var(--muted)} form.inline{display:inline}

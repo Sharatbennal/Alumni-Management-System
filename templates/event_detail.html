@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ ev.title }}</h1><p class="muted">{{ ev.date }} &middot; {{ ev.venue or 'Venue not set' }}</p>
+<div class="card"><h2>Record attendance</h2>
+<form method="post" class="form"><div><label>Alumni</label><select name="alumni_id" required>
+{% for o in others %}<option value="{{ o.alumni_id }}">{{ o.name }}</option>{% endfor %}</select></div>
+<div><button class="btn">Add attendee</button></div></form></div>
+<div class="card"><h2>Attendees ({{ people|length }})</h2><table><tr><th>Name</th><th>Email</th><th>Batch</th></tr>
+{% for p in people %}<tr><td><a href="{{ url_for('alumni_detail', alumni_id=p.alumni_id) }}">{{ p.name }}</a></td><td>{{ p.email }}</td><td>{{ p.graduation_year }}</td></tr>
+{% else %}<tr><td colspan="3" class="muted">No attendees yet.</td></tr>{% endfor %}</table></div>
+<a class="btn gray" href="{{ url_for('events') }}">&larr; Back</a>{% endblock %}

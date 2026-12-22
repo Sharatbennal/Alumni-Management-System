@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<h1>Dashboard</h1>
+<div class="grid">
+  <div class="stat"><b>{{ stats.alumni }}</b><span>Total alumni</span></div>
+  <div class="stat"><b>{{ stats.employed }}</b><span>Employed (on record)</span></div>
+  <div class="stat"><b>{{ stats.events }}</b><span>Events</span></div>
+  <div class="stat"><b>&#8377;{{ '{:,.0f}'.format(stats.donations) }}</b><span>Total donations</span></div>
+</div>
+<div class="two">
+  <div class="card"><h2>Recently added alumni</h2>
+    <table><tr><th>Name</th><th>Dept</th><th>Batch</th></tr>
+    {% for r in recent %}<tr><td><a href="{{ url_for('alumni_detail', alumni_id=r.alumni_id) }}">{{ r.name }}</a></td><td>{{ r.department }}</td><td>{{ r.graduation_year }}</td></tr>{% endfor %}</table>
+    <p><a class="btn sm" href="{{ url_for('alumni_add') }}">+ Add alumni</a></p></div>
+  <div class="card"><h2>Events</h2>
+    <table><tr><th>Title</th><th>Date</th></tr>
+    {% for e in events %}<tr><td><a href="{{ url_for('event_detail', event_id=e.event_id) }}">{{ e.title }}</a></td><td>{{ e.date }}</td></tr>{% endfor %}</table></div>
+</div>{% endblock %}

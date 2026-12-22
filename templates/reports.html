@@ -1,0 +1,15 @@
+{% macro bars(rows, title) %}
+<div class="card"><h2>{{ title }}</h2>{% set mx = (rows|map(attribute='n')|max) or 1 %}
+<table>{% for r in rows %}<tr><td style="width:38%">{{ r.label }}</td><td><div class="bar"><i style="width:{{ (r.n/mx*100)|round }}%"></i></div></td><td style="width:40px">{{ r.n }}</td></tr>
+{% else %}<tr><td class="muted">No data</td></tr>{% endfor %}</table></div>{% endmacro %}
+{% extends "base.html" %}{% block content %}
+<h1>Reports</h1>
+<div class="two">{{ bars(batches, 'Alumni by batch (GROUP BY)') }}{{ bars(depts, 'Alumni by department (LEFT JOIN)') }}</div>
+<div class="two">{{ bars(attendance, 'Event attendance') }}
+<div class="card"><h2>Top donors (view)</h2><table><tr><th>Name</th><th>Gifts</th><th>Total</th></tr>
+{% for d in donors %}<tr><td>{{ d.name }}</td><td>{{ d.donations }}</td><td>&#8377;{{ '{:,.0f}'.format(d.total) }}</td></tr>{% else %}<tr><td colspan="3" class="muted">No data</td></tr>{% endfor %}</table></div></div>
+<div class="two"><div class="card"><h2>Alumni without employment record (subquery)</h2><table>
+{% for u in unemployed %}<tr><td><a href="{{ url_for('alumni_detail', alumni_id=u.alumni_id) }}">{{ u.name }}</a></td><td>{{ u.graduation_year }}</td></tr>{% else %}<tr><td class="muted">Everyone has a record.</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Donation log (filled by trigger)</h2><table><tr><th>Donation</th><th>Alumni</th><th>Amount</th><th>Logged</th></tr>
+{% for l in log %}<tr><td>{{ l.donation_id }}</td><td>{{ l.alumni_id }}</td><td>{{ l.amount }}</td><td>{{ l.logged_at }}</td></tr>{% else %}<tr><td colspan="4" class="muted">Empty</td></tr>{% endfor %}</table></div></div>
+{% endblock %}
